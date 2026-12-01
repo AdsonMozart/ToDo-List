@@ -1,4 +1,4 @@
 export default function App() {
-  return <>Adson Mozart</>;
+  return <div className="text-pink-dark">Adson Mozart</div>;
 }
 
