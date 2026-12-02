@@ -1,10 +1,40 @@
 import Text from "./components/text";
+import LixeiraIcon from "./assets/icons/lixeira.svg?react";
+import CheckIcon from "./assets/icons/check.svg?react";
+import LapisIcon from "./assets/icons/lapis.svg?react";
+import MaisIcon from "./assets/icons/mais.svg?react";
+import SpinnerIcon from "./assets/icons/spinner.svg?react";
+import XIcon from "./assets/icons/x.svg?react";
+import Icon from "./components/icon";
 
 export default function App() {
   return (
-    <Text variant="body-sm-bold" className="text-pink-dark">
-      Adson Mozart
-    </Text>
+    <div className="grid gap-3">
+      <div className="flex flex-col gap-1">
+        <Text variant="body-sm-bold" className="text-pink-dark">
+          Adson
+        </Text>
+        <Text className="text-green-base">
+          Mozart
+        </Text>
+        <Text variant="body-md-bold">
+          Santos
+        </Text>
+        <Text>
+          Paixão
+        </Text>
+      </div>
+      
+      <div className="flex gap-1">
+        <Icon svg={LixeiraIcon} className="fill-green-base"/>
+        <Icon svg={CheckIcon} />
+        <Icon svg={LapisIcon} />
+        <Icon svg={MaisIcon} />
+        <Icon svg={SpinnerIcon} animate/>
+        <Icon svg={XIcon} />
+      </div>
+
+    </div>
   );
 }
 
