@@ -1,4 +1,10 @@
+import Text from "./components/text";
+
 export default function App() {
-  return <div className="text-pink-dark">Adson Mozart</div>;
+  return (
+    <Text variant="body-sm-bold" className="text-pink-dark">
+      Adson Mozart
+    </Text>
+  );
 }
 
