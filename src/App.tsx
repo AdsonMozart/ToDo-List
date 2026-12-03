@@ -8,6 +8,7 @@ import XIcon from "./assets/icons/x.svg?react";
 import Icon from "./components/icon";
 import Badge from "./components/badge";
 import Button from "./components/button";
+import ButtonIcon from "./components/button-icon";
 
 export default function App() {
   return (
@@ -43,6 +44,12 @@ export default function App() {
 
       <div>
         <Button icon={MaisIcon}>Nova Tarefa</Button>
+      </div>
+
+      <div className="flex gap-1">
+        <ButtonIcon icon={LixeiraIcon} variant="primary"/>
+        <ButtonIcon icon={LixeiraIcon} variant="secondary"/>
+        <ButtonIcon icon={LixeiraIcon} variant="tertiary"/>
       </div>
 
     </div>
