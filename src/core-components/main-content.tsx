@@ -1,4 +1,3 @@
-import React, { Children } from "react";
 import {cx} from 'class-variance-authority'
 
 interface MainContentProps extends React.ComponentProps<"main">{}
