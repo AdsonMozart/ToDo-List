@@ -8,9 +8,15 @@ import XIcon from "../assets/icons/x.svg?react"
 import CheckIcon from "../assets/icons/check.svg?react"
 import React from "react";
 import InputText from "../components/input-text";
+import { cx } from "class-variance-authority";
+import { Task, TaskState } from "../models/task";
 
-export default function TaskItem() {
-    const [isEditing, setIsEditing] = React.useState(false);
+interface TaskItemProps {
+    task: Task;
+}
+
+export default function TaskItem({task}: TaskItemProps) {
+    const [isEditing, setIsEditing] = React.useState(task?.state === TaskState.Creating);
 
     function handleEditTask() {
         setIsEditing(true);
@@ -24,8 +30,8 @@ export default function TaskItem() {
         <Card size="md" className="flex items-center gap-4">
             {!isEditing ? (
                 <>
-                    <InputCheckbox/>
-                    <Text className="flex-1">🛒 Fazer compras da semana</Text>
+                    <InputCheckbox value={task?.concluded?.toString()} checked={task?.concluded}/>
+                    <Text className={cx("flex-1", {"line-through": task?.concluded})}>{task?.title}</Text>
                     <div className="flex gap-1">
                         <ButtonIcon icon={LixeiraIcon} variant="tertiary"/>
                         <ButtonIcon icon={LapisIcon} variant="tertiary" onClick={handleEditTask}/>
