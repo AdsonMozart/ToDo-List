@@ -11,16 +11,18 @@ import InputText from "../components/input-text";
 import { cx } from "class-variance-authority";
 import { Task, TaskState } from "../models/task";
 import useTask from "../hooks/use-task";
+import Skeleton from "../components/skeleton";
 
 interface TaskItemProps {
     task: Task;
+    loading?: boolean;
 }
 
-export default function TaskItem({task}: TaskItemProps) {
+export default function TaskItem({task, loading}: TaskItemProps) {
     const [isEditing, setIsEditing] = React.useState(task?.state === TaskState.Creating);
 
     const [taskTitle, setTaskTitle] = React.useState("");
-    const {updateTask, updateTaskStatus, deleteTask} = useTask();
+    const {updateTask, updateTaskStatus, deleteTask, isUpdatingTask, isDeletingTask} = useTask();
     
     function handleEditTask() {
         setIsEditing(true);
@@ -38,7 +40,7 @@ export default function TaskItem({task}: TaskItemProps) {
         setTaskTitle(e.target.value || "");
     }
 
-    function handleSaveTask(e: React.FormEvent<HTMLFormElement>) {
+    async function handleSaveTask(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
         console.log(
             {
@@ -46,7 +48,7 @@ export default function TaskItem({task}: TaskItemProps) {
                 title: taskTitle
             }
         );
-        updateTask(task.id, {title: taskTitle})
+        await updateTask(task.id, {title: taskTitle})
         setIsEditing(false);
     }
 
@@ -56,19 +58,19 @@ export default function TaskItem({task}: TaskItemProps) {
         updateTaskStatus(task.id, checked)
     }
 
-    function handleDeleteTask() {
-        deleteTask(task.id);
+    async function handleDeleteTask() {
+        await deleteTask(task.id);
     }
 
     return(
         <Card size="md">
             {!isEditing ? (
                 <div className="flex items-center gap-4">
-                    <InputCheckbox value={task?.concluded?.toString()} checked={task?.concluded} onChange={handleChangeTaskStatus}/>
-                    <Text className={cx("flex-1", {"line-through": task?.concluded})}>{task?.title}</Text>
+                    <InputCheckbox value={task?.concluded?.toString()} checked={task?.concluded} onChange={handleChangeTaskStatus} loading={loading}/>
+                    {!loading ? (<Text className={cx("flex-1", {"line-through": task?.concluded})}>{task?.title}</Text>) : (<Skeleton className="flex-1 h-6"/>)}
                     <div className="flex gap-1">
-                        <ButtonIcon type="button" icon={LixeiraIcon} variant="tertiary" onClick={handleDeleteTask}/>
-                        <ButtonIcon type="button" icon={LapisIcon} variant="tertiary" onClick={handleEditTask}/>
+                        <ButtonIcon type="button" icon={LixeiraIcon} variant="tertiary" onClick={handleDeleteTask} loading={loading} handling={isDeletingTask}/>
+                        <ButtonIcon type="button" icon={LapisIcon} variant="tertiary" onClick={handleEditTask} loading={loading}/>
                     </div>
                 </div>
             ) : (
@@ -76,7 +78,7 @@ export default function TaskItem({task}: TaskItemProps) {
                     <InputText className="flex-1" onChange={handleChangeTaskTitle} required autoFocus/>
                     <div className="flex gap-1">
                         <ButtonIcon type="button" icon={XIcon} variant="secondary" onClick={handleExitEditTask}/>
-                        <ButtonIcon type="submit" icon={CheckIcon} variant="primary"/>
+                        <ButtonIcon type="submit" icon={CheckIcon} variant="primary" handling={isUpdatingTask}/>
                     </div>
                 </form>
             )} 

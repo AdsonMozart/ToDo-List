@@ -52,6 +52,7 @@ import XIcon from '../assets/icons/x.svg?react'
 
                 <div>
                 <Button icon={MaisIcon}>Nova Tarefa</Button>
+                <Button icon={MaisIcon} handling>Criando...</Button>
                 </div>
 
                 <div className="flex gap-1">
@@ -59,6 +60,7 @@ import XIcon from '../assets/icons/x.svg?react'
                 <ButtonIcon icon={LixeiraIcon} variant="secondary"/>
                 <ButtonIcon icon={LixeiraIcon} variant="tertiary"/>
                 <ButtonIcon icon={LixeiraIcon} loading/>
+                <ButtonIcon icon={LixeiraIcon} handling/>
                 </div>
 
                 <div>

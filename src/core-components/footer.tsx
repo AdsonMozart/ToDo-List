@@ -10,11 +10,6 @@ export default function Footer() {
                         Tarefas
                     </Text>
                 </NavLink>
-                <NavLink to="/componentes">
-                    <Text variant="body-sm-bold" className="text-gray-300">
-                        Componentes
-                    </Text>
-                </NavLink>
             </nav>
         </footer>
     )
