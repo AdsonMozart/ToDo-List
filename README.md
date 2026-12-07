@@ -1,78 +1,86 @@
-# React + TypeScript + Vite
+# Adson Mozart | ToDo List :memo:
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Olá! Seja bem-vindo ao meu projeto de lista de tarefas. É uma aplicação web para criar, concluir, editar e excluir tarefas, construída com React e TypeScript, com foco em componentização e organização do código.
 
-Currently, two official plugins are available:
+## Sobre o projeto 💻
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+A ToDo List é uma SPA (Single Page Application) responsiva, pensada para uso em desktop e mobile. As tarefas ficam salvas no `localStorage` do navegador, e uma simulação de requisições com atrasos permite trabalhar os estados de carregamento e processamento como em uma aplicação conectada a uma API.
 
-## React Compiler
+## O que você encontra aqui 📑
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- **Criação de tarefas:** o botão "Nova Tarefa" abre um item já em modo de edição.
+- **Edição e exclusão:** altere o título de uma tarefa ou remova-a da lista.
+- **Conclusão:** marque as tarefas realizadas, que passam a aparecer riscadas.
+- **Resumo:** contadores de tarefas criadas e concluídas.
+- **Feedback visual:** skeletons durante o carregamento e spinners ao salvar ou excluir.
+- **Persistência:** a lista continua disponível depois de recarregar a página.
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+## Stack 📚
 
-## Expanding the ESLint configuration
+- React 19 com React Compiler
+- TypeScript
+- Vite
+- Tailwind CSS
+- React Router
+- Class Variance Authority (CVA) para as variantes dos componentes
+- use-local-storage para a persistência dos dados
+- vite-plugin-svgr para usar os ícones SVG como componentes
+- ESLint
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Como foi construído 🧱
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+1. Organização das pastas e configuração do Tailwind CSS, com cores, tipografia e sombra personalizadas.
+2. Criação dos componentes base: texto, ícone, badge, botões, inputs, card, container e skeleton.
+3. Montagem do layout com React Router e `Outlet`.
+4. Construção do resumo e da listagem de tarefas.
+5. Implementação da criação, edição, conclusão e exclusão, com persistência no `localStorage`.
+6. Simulação de API com estados de carregamento e processamento.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Estrutura de pastas
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```text
+src/
+├── assets/            # ícones e imagens
+├── components/        # componentes base reutilizáveis
+├── core-components/   # componentes da aplicação (header, lista, item, resumo)
+├── helpers/           # funções auxiliares
+├── hooks/             # regras de leitura e alteração das tarefas
+├── models/            # tipos e constantes da tarefa
+└── pages/             # layout e páginas
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+A rota `/componentes` reúne uma vitrine dos componentes base.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Executar localmente 📋
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Você vai precisar de uma versão recente do Node.js e do pnpm.
 
+```bash
+git clone https://github.com/AdsonMozart/ToDo-List.git
+cd ToDo-List
+pnpm install
+pnpm dev
 ```
+
+O Vite mostrará no terminal o endereço local para abrir no navegador.
+
+### Scripts disponíveis
+
+```bash
+pnpm dev      # inicia o servidor de desenvolvimento
+pnpm build    # verifica os tipos e gera a versão de produção em dist/
+pnpm preview  # visualiza localmente a versão de produção
+pnpm lint     # verifica o código com ESLint
+```
+
+## Vamos conversar? :speaking_head:
+
+Se você tem uma oportunidade, uma ideia ou quer trocar experiências sobre tecnologia, será um prazer conversar.
+
+- **GitHub:** [AdsonMozart](https://github.com/AdsonMozart)
+- **LinkedIn:** [mozar7](https://www.linkedin.com/in/mozar7)
+- **E-mail:** [mozar7.dev@gmail.com](mailto:mozar7.dev@gmail.com)
+
+---
+
+Desenvolvido por **Adson Mozart Santos Paixão** ✒️
