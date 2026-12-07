@@ -10,6 +10,7 @@ import React from "react";
 import InputText from "../components/input-text";
 import { cx } from "class-variance-authority";
 import { Task, TaskState } from "../models/task";
+import useTask from "../hooks/use-task";
 
 interface TaskItemProps {
     task: Task;
@@ -19,12 +20,17 @@ export default function TaskItem({task}: TaskItemProps) {
     const [isEditing, setIsEditing] = React.useState(task?.state === TaskState.Creating);
 
     const [taskTitle, setTaskTitle] = React.useState("");
+    const {updateTask, updateTaskStatus, deleteTask} = useTask();
     
     function handleEditTask() {
         setIsEditing(true);
     }
 
     function handleExitEditTask() {
+        if (task.state === TaskState.Creating) {
+            deleteTask(task.id)
+        }
+
         setIsEditing(false);
     }
 
@@ -40,17 +46,28 @@ export default function TaskItem({task}: TaskItemProps) {
                 title: taskTitle
             }
         );
+        updateTask(task.id, {title: taskTitle})
         setIsEditing(false);
+    }
+
+    function handleChangeTaskStatus(e: React.ChangeEvent<HTMLInputElement>) {
+        const checked = e.target.checked;
+
+        updateTaskStatus(task.id, checked)
+    }
+
+    function handleDeleteTask() {
+        deleteTask(task.id);
     }
 
     return(
         <Card size="md">
             {!isEditing ? (
                 <div className="flex items-center gap-4">
-                    <InputCheckbox value={task?.concluded?.toString()} checked={task?.concluded}/>
+                    <InputCheckbox value={task?.concluded?.toString()} checked={task?.concluded} onChange={handleChangeTaskStatus}/>
                     <Text className={cx("flex-1", {"line-through": task?.concluded})}>{task?.title}</Text>
                     <div className="flex gap-1">
-                        <ButtonIcon type="button" icon={LixeiraIcon} variant="tertiary"/>
+                        <ButtonIcon type="button" icon={LixeiraIcon} variant="tertiary" onClick={handleDeleteTask}/>
                         <ButtonIcon type="button" icon={LapisIcon} variant="tertiary" onClick={handleEditTask}/>
                     </div>
                 </div>
