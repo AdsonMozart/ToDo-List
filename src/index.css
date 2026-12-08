@@ -3,18 +3,18 @@
 @theme {
   --color-*: initial;
   --color-white: #ffffff;
-  --color-gray-100: #f7f3f6;
-  --color-gray-200: #f4e6f0;
-  --color-gray-300: #7a6e76;
-  --color-gray-400: #332e32;
+  --color-gray-100: #f1f6f9;
+  --color-gray-200: #dce6ee;
+  --color-gray-300: #64748b;
+  --color-gray-400: #0e1530;
 
-  --color-green-light: #cddfcc;
-  --color-green-base: #52a350;
-  --color-green-dark: #2f5c2d;
+  --color-green-light: #dff6fa;
+  --color-green-base: #0891b2;
+  --color-green-dark: #0e6a82;
 
-  --color-pink-light: #e9cce1;
-  --color-pink-base: #c257a4;
-  --color-pink-dark: #884074;
+  --color-pink-light: #ffe8d6;
+  --color-pink-base: #ff7a1a;
+  --color-pink-dark: #c2410c;
 
   --font-sans: "Cairo", sans-serif;
 
